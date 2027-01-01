@@ -197,7 +197,7 @@ export function receiptPdf(receipt, business) {
   doc.space(2);
   doc.text(receiptBalance(receipt), { size: 11 });
   doc.space(6);
-  doc.text(`${business.city && `${business.city}, `}${longDate(receipt.date)}.`, { size: 11 });
+  doc.text(`${business.city && `${business.city}, `}${longDate(receipt.date).replace(/^1 /, '1º ')}.`, { size: 11 });
   signature(doc, [business.name || 'Assinatura de quem recebeu', business.document && `CPF/CNPJ ${business.document}`]);
   return doc.finish();
 }

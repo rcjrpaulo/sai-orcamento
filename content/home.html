@@ -1,13 +1,60 @@
 ---
-title: Modelo: título da página inicial
-description: Descrição da página inicial do modelo, com o benefício principal e sem exagero.
-tagline: Uma frase curta que aparece na imagem de compartilhamento
+title: Sai Orçamento: orçamento e recibo em PDF pelo celular
+description: Faça orçamento e recibo em PDF no celular, com total certo, QR Code Pix e valor por extenso. Sem cadastro, sem mensalidade e sem internet.
+tagline: Orçamento e recibo em PDF, direto do celular, prontos para o WhatsApp
 ---
 <section class="hero">
-<h1>Título do modelo</h1>
-<p class="lead">Explicação em uma frase.</p>
-<p class="actions"><a class="button primary" href="{{link:/app/}}">Usar agora, sem cadastro</a></p>
+<div class="hero-grid">
+<div>
+<h1>Orçamento com cara de empresa, feito no celular</h1>
+<p class="lead">Escolha o cliente, inclua os serviços e materiais e mande o PDF pelo WhatsApp. O app soma, aplica o desconto, calcula o sinal e guarda o combinado.</p>
+<p class="actions"><a class="button primary" href="{{link:/app/}}">Fazer um orçamento agora</a></p>
+<p class="hint">Sem cadastro. Abre até sem internet.</p>
+</div>
+<div class="sample" role="img" aria-label="Exemplo de orçamento: pintura de 42,5 metros quadrados a R$ 24,90, mais tinta a R$ 389,90, total de R$ 1.448,15 e sinal de R$ 434,45">
+<p class="caption">Orçamento nº 0001 (exemplo)</p>
+<p><span>Pintura, 42,5 m² x R$ 24,90</span><strong>R$ 1.058,25</strong></p>
+<p><span>Tinta acrílica, 1 lata</span><strong>R$ 389,90</strong></p>
+<p class="sum"><span>Total</span><span>R$ 1.448,15</span></p>
+<p><span>Sinal de 30%, com QR Code Pix</span><strong>R$ 434,45</strong></p>
+</div>
+</div>
 </section>
-<ul class="features"><li><h2>Benefício</h2><p>Explicação.</p></li></ul>
-{{#sales}}<h2>Quanto custa</h2><p>A versão completa custa R$ {{price}}, pagamento único.</p>{{/sales}}
-{{^sales}}<h2>Quanto custa</h2><p>Nada. Todos os recursos estão liberados.</p>{{/sales}}
+
+<h2>Para quem trabalha por conta própria</h2>
+<p>Eletricista, pintor, pedreiro, diarista, jardineiro, encanador, montador, técnico de ar-condicionado ou de informática. Se você passa preço por mensagem solta e depois precisa lembrar o que estava incluído, este app é para você.</p>
+
+<h2>Como funciona</h2>
+<ol class="steps">
+<li><strong>Preencha seu negócio uma vez.</strong> Nome, telefone, cor do documento e, se quiser, logo e chave Pix.</li>
+<li><strong>Monte o orçamento.</strong> Mão de obra e material ficam separados. O que você usou antes volta com um toque.</li>
+<li><strong>Mande para o cliente.</strong> Em PDF ou em texto pronto para o WhatsApp.</li>
+<li><strong>Recebeu? Faça o recibo.</strong> Do sinal, do restante ou do total, com o valor por extenso.</li>
+</ol>
+
+<h2>O que ele resolve</h2>
+<ul class="features">
+<li><h3>"Mas não estava incluído?"</h3><p>Cada serviço e material sai com quantidade, preço e total. O combinado fica escrito.</p></li>
+<li><h3>Sinal sem constrangimento</h3><p>O orçamento já traz o valor do sinal e o QR Code Pix com esse valor, quando você cadastra a chave.</p></li>
+<li><h3>Orçamento esquecido</h3><p>O app avisa quando um orçamento enviado está para vencer, para você chamar o cliente a tempo.</p></li>
+<li><h3>Quem ainda deve</h3><p>O resumo do mês mostra enviados, aprovados, recebido e o que falta receber de cada cliente.</p></li>
+</ul>
+
+<h2>O que ele não faz</h2>
+<ul>
+<li>Não emite nota fiscal. <strong>Orçamento e recibo não são nota fiscal.</strong> Veja a <a href="{{link:/guias/recibo-ou-nota-fiscal/}}">diferença entre recibo e nota</a>.</li>
+<li>Não recebe pagamento nem confirma Pix. O dinheiro vai direto para a sua conta; confira no app do banco.</li>
+<li>Não assina por você. O PDF tem espaço para assinatura.</li>
+<li>Não copia seus dados para a nuvem. Eles ficam no aparelho, e o backup é por sua conta, em Ajustes.</li>
+</ul>
+
+{{#sales}}<h2>Quanto custa</h2><p>A versão gratuita guarda até 10 orçamentos, com PDF, Pix e recibos à vontade. A completa não tem limite e custa R$ {{price}}, pagamento único, sem mensalidade.</p>{{/sales}}
+{{^sales}}<h2>Quanto custa</h2><p>Nada. Hoje todos os recursos estão liberados, sem limite de orçamentos.</p>{{/sales}}
+
+<h2>Guias para cobrar melhor</h2>
+<ul>
+<li><a href="{{link:/guias/o-que-colocar-no-orcamento/}}">O que colocar em um orçamento de serviço</a></li>
+<li><a href="{{link:/guias/como-calcular-preco-de-mao-de-obra/}}">Como calcular o preço da mão de obra</a></li>
+<li><a href="{{link:/guias/como-cobrar-sinal/}}">Como cobrar sinal</a></li>
+<li><a href="{{link:/guias/cliente-disse-que-esta-caro/}}">O que responder quando o cliente diz "tá caro"</a></li>
+</ul>

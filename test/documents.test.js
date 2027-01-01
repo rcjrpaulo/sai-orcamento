@@ -142,6 +142,7 @@ test('the receipt says who paid, how much in words, for what and what is missing
   assert.match(found, /Falta receber R\$ 249,60 do orçamento nº 0012\./);
   assert.match(found, /Recife, 5 de janeiro de 2027\./);
   assert.match(found, /Este recibo não é nota fiscal\./);
+  assert.match(texts(receiptPdf(receipt({ date: '2027-02-01' }), withKey)).join(' '), /1º de fevereiro de 2027/);
   const plain = texts(receiptPdf(receipt(), business({ name: '', city: '' }))).join(' ');
   assert.match(plain, /5 de janeiro de 2027\. Assinatura de quem recebeu/);
   assert.equal(receiptBalance(receipt()), '');

@@ -446,6 +446,8 @@ body h1 {
 }
 .steps li {
   position: relative;
+  min-height: 2.5rem;
+  padding-top: 0.35rem;
   padding-left: 3.2rem;
 }
 .steps li::before {

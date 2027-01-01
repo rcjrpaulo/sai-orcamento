@@ -1,1 +1,30 @@
-[{ "question": "Preciso de internet?", "answer": "Só na primeira visita. Depois o app abre sem conexão." }]
+[
+  {
+    "question": "O orçamento ou o recibo vale como nota fiscal?",
+    "answer": "Não. O orçamento é uma proposta e o recibo prova que você recebeu. A nota fiscal é outro documento, emitido no sistema do governo. Se você precisa emitir nota, emita além do recibo."
+  },
+  {
+    "question": "Preciso de internet?",
+    "answer": "Só na primeira visita. Depois o app abre, soma e gera o PDF sem conexão. Para mandar ao cliente, aí sim você precisa de internet."
+  },
+  {
+    "question": "Meus clientes e preços vão para algum servidor?",
+    "answer": "Não. Tudo fica guardado só no seu aparelho, e por isso ninguém além de você consegue recuperar. Faça um backup em Ajustes de vez em quando, principalmente antes de trocar de celular."
+  },
+  {
+    "question": "O QR Code Pix confirma que o cliente pagou?",
+    "answer": "Não. O código só preenche a chave e o valor no banco do cliente. Confira a entrada no extrato da sua conta antes de começar o serviço ou de entregar o recibo."
+  },
+  {
+    "question": "Posso mudar um orçamento depois de enviar?",
+    "answer": "Pode, e deve mandar a versão nova ao cliente. Depois de aprovado, a mudança precisa ser combinada com ele: a lei diz que o orçamento aprovado obriga os dois lados."
+  },
+  {
+    "question": "Por que a validade vem com 10 dias?",
+    "answer": "Porque é o prazo que o Código de Defesa do Consumidor usa quando ninguém combinou outro. Você pode pôr outro prazo no seu cadastro ou em cada orçamento."
+  },
+  {
+    "question": "Preciso ter CNPJ para usar?",
+    "answer": "Não. O documento sai com seu nome e, se você quiser, com CPF ou CNPJ. O app não verifica nem substitui as obrigações do seu tipo de trabalho."
+  }
+]
