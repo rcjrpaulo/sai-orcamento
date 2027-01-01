@@ -25,6 +25,7 @@ export const readConfig = () => JSON.parse(document.getElementById('app-config')
  * - parse(raw): valid state from anything;
  * - limits: what the free version allows, { name: quantity }; limitsText: the same in words;
  * - nav: [[path, label]]; screens: { path: context => element } ('' is the first one);
+ * - sections (optional): { path: path of the menu item it belongs to }, so that the menu shows where the person is;
  * - files (optional): { exportAll, importAll, clear } for what lives outside the state, such as photos.
  */
 export async function startApp(
@@ -75,10 +76,15 @@ export async function startApp(
     const { path, param } = parseRoute(location.hash);
     const known = Object.hasOwn(screens, path) ? path : '';
     context.param = param;
+    const section = { completa: 'ajustes', ...product.sections }[known] ?? known;
     replace(
       nav,
       [...product.nav, ['ajustes', 'Ajustes']].map(([target, label]) =>
-        h('a', { href: `#/${target}`, 'aria-current': target === known ? 'page' : null }, label)
+        h(
+          'a',
+          { href: `#/${target}`, 'aria-current': target === section ? (target === known ? 'page' : 'true') : null },
+          label
+        )
       )
     );
     replace(main, screens[known](context));

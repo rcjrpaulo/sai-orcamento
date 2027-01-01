@@ -42,6 +42,7 @@ const product = {
   limits: { items: 1 },
   limitsText: 'Grátis: 1 item.',
   nav: [['', 'Itens']],
+  sections: { ver: '' },
   screens: {
     '': context =>
       h(
@@ -233,6 +234,11 @@ test('fields read numbers, show errors and focus the first one', () => {
   assert.equal(document.activeElement.name, 'price');
   assert.match(element.textContent, /Preço errado.*Medida errada/);
   assert.equal(element.querySelector('[name=price]').getAttribute('aria-invalid'), 'true');
+  for (const name of ['price', 'text'])
+    element.querySelector(`[name=${name}]`).dispatchEvent(new window.Event('input', { bubbles: true }));
+  assert.equal(element.querySelector('[name=price]').hasAttribute('aria-invalid'), false);
+  assert.doesNotMatch(element.textContent, /Preço errado/);
+  assert.match(element.textContent, /Medida errada/);
   assert.equal(widgets.showErrors(element, {}), true);
   assert.equal(element.querySelector('[name=price]').hasAttribute('aria-invalid'), false);
   assert.match(widgets.emptyState('Nada', 'Comece', widgets.linkButton('Ir', '#/')).textContent, /NadaComeceIr/);
@@ -267,6 +273,7 @@ test('routes, titles and navigation', async () => {
   assert.equal(document.querySelector('[aria-current=page]').textContent, 'Itens');
   app.go('ver/7');
   await until(() => main() === 'param=7');
+  assert.equal(document.querySelector('[aria-current=true]').textContent, 'Itens');
   assert.equal(document.title, 'Modelo');
   assert.equal(document.activeElement.id, 'conteudo');
   app.go('constructor');

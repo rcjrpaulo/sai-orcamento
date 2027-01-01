@@ -166,6 +166,9 @@ label:has(+ .visually-hidden:focus-visible) {
   color: var(--ink-2);
   font-size: 0.9rem;
 }
+:where(.card, .screen, .container, .empty) > .hint:where(:not(:last-child)) {
+  margin-bottom: 0.9rem;
+}
 .grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));

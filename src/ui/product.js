@@ -18,6 +18,15 @@ export const product = {
     ['cadastros', 'Cadastros'],
     ['resumo', 'Resumo'],
   ],
+  sections: {
+    orcamento: '',
+    editar: '',
+    recibo: 'recibos',
+    'novo-recibo': 'recibos',
+    cliente: 'cadastros',
+    item: 'cadastros',
+    negocio: 'cadastros',
+  },
   screens: {
     '': quotesScreen,
     orcamento: quoteScreen,

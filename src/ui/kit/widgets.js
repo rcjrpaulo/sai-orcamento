@@ -89,10 +89,19 @@ export function showErrors(form, errors) {
   return !first;
 }
 
+/** A message about a field disappears when the person starts to fix it. */
+function clearError({ target }) {
+  if (!target.hasAttribute?.('aria-invalid')) return;
+  document.getElementById(target.getAttribute('aria-errormessage')).textContent = '';
+  target.removeAttribute('aria-invalid');
+  target.removeAttribute('aria-errormessage');
+}
+
 /** Form that calls `onsubmit(values, form)`. */
 export const form = (props, ...children) => {
   const { onsubmit, ...rest } = props;
   const element = h('form', { novalidate: true, ...rest }, ...children);
+  element.addEventListener('input', clearError);
   element.addEventListener('submit', event => {
     event.preventDefault();
     onsubmit(readForm(element), element);
