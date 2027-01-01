@@ -5,6 +5,7 @@ import android.content.ClipData
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.net.Uri
+import android.view.WindowManager
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
@@ -62,6 +63,15 @@ class ShellTest {
     fun `invalid content is reported to the person`() {
         FileBridge(activity).saveFile("a.txt", "text/plain", "QUJDR")
         assertEquals("Não foi possível salvar o arquivo.", ShadowToast.getTextOfLatestToast())
+    }
+
+    @Test
+    fun `the screen stays on only while the page asks`() {
+        val flag = WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON
+        for (on in listOf(true, false)) {
+            FileBridge(activity).keepScreenOn(on)
+            assertEquals(on, activity.window.attributes.flags and flag != 0)
+        }
     }
 
     @Test

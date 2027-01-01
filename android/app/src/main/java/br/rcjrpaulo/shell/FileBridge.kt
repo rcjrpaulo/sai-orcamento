@@ -9,13 +9,14 @@ import android.net.Uri
 import android.os.Environment
 import android.provider.MediaStore
 import android.util.Base64
+import android.view.WindowManager
 import android.webkit.JavascriptInterface
 import android.widget.Toast
 import java.io.IOException
 
 /**
- * What the page can ask Android for (window.AndroidShell, used by src/ui/kit/files.js): keep a file in Downloads and
- * open the share sheet. Only our own page runs in the WebView, so nobody else reaches these functions.
+ * What the page can ask Android for (window.AndroidShell): keep a file in Downloads, open the share sheet and keep the
+ * screen on. Only our own page runs in the WebView, so nobody else reaches these functions.
  */
 class FileBridge(private val activity: Activity) {
     @JavascriptInterface
@@ -35,6 +36,13 @@ class FileBridge(private val activity: Activity) {
             addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
         }
         activity.runOnUiThread { activity.startActivity(Intent.createChooser(send, null)) }
+    }
+
+    /** For screens that are read from a distance, with nobody touching the phone. */
+    @JavascriptInterface
+    fun keepScreenOn(on: Boolean) = activity.runOnUiThread {
+        val flag = WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON
+        activity.window.setFlags(if (on) flag else 0, flag)
     }
 
     /** Writes in the Downloads folder, which needs no permission since Android 10. Returns null when it fails. */
