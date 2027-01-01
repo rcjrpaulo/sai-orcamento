@@ -45,5 +45,5 @@ export function addMonths(iso, months) {
 export const brDate = iso => (isIsoDate(iso) ? iso.split('-').reverse().join('/') : '');
 /** "2027-01" or "2027-01-05" -> "janeiro de 2027" */
 export const monthName = iso => `${MONTHS[+iso.slice(5, 7) - 1]} de ${iso.slice(0, 4)}`;
-/** "2027-01-05" -> "5 de janeiro de 2027" */
-export const longDate = iso => `${+iso.slice(8, 10)} de ${monthName(iso)}`;
+/** "2027-01-05" -> "5 de janeiro de 2027"; the first day is "1º". */
+export const longDate = iso => `${+iso.slice(8, 10)}${iso.endsWith('-01') ? 'º' : ''} de ${monthName(iso)}`;

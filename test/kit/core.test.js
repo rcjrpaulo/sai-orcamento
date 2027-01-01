@@ -66,6 +66,7 @@ test('only days that exist are dates', () => {
   assert.equal(dates.brDate('2027-01-05'), '05/01/2027');
   assert.equal(dates.brDate('x'), '');
   assert.equal(dates.longDate('2027-03-05'), '5 de março de 2027');
+  assert.equal(dates.longDate('2027-01-01'), '1º de janeiro de 2027');
   assert.equal(dates.monthName('2027-12'), 'dezembro de 2027');
 });
 
@@ -121,7 +122,9 @@ test('Pix keys are normalized and checked by format', () => {
   assert.equal(normalizePixKey('123E4567-E12B-12D1-A456-426655440000'), '123e4567-e12b-12d1-a456-426655440000');
   for (const key of ['a@b.com', '12.345.678/0001-95', '12ABC34501DE35', '123.456.789-09', '(11) 98765-4321'])
     assert.ok(isPixKey(key), key);
-  for (const key of ['', null, 'abc', '123', '+1 202 555 0100']) assert.equal(isPixKey(key), false, String(key));
+  // 11987654321 is a mobile number without +55: accepting it as a CPF would send the money to someone else.
+  for (const key of ['', null, 'abc', '123', '11987654321', '111.111.111-11', '123.456.789-00', '+1 202 555 0100'])
+    assert.equal(isPixKey(key), false, String(key));
 });
 
 async function keyPair() {

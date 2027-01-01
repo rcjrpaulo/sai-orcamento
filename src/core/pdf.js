@@ -136,7 +136,10 @@ function serialize(pages, images, title, { width, height }) {
   const table = offsets.map(at => `${String(at).padStart(10, '0')} 00000 n \n`).join('');
   const size = objects.length + 1;
   file += `xref\n0 ${size}\n0000000000 65535 f \n${table}trailer\n<< /Size ${size} /Root 1 0 R /Info ${size - 1} 0 R >>\nstartxref\n${file.length}\n%%EOF`;
-  return Uint8Array.from(file, char => char.charCodeAt(0));
+  // A plain loop: Uint8Array.from with a function takes 30 times longer in a file full of photos.
+  const bytes = new Uint8Array(file.length);
+  for (let i = 0; i < file.length; i++) bytes[i] = file.charCodeAt(i);
+  return bytes;
 }
 
 /** Creates a document. `page` allows other sizes and landscape ({ width: 297, height: 210 }). */

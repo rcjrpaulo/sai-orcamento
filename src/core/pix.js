@@ -31,6 +31,16 @@ export function normalizePixKey(key) {
   return text.replace(/[.\-/\s]/g, '').toUpperCase();
 }
 
+/** Check digits of a CPF. Without them, a mobile number typed without +55 (also 11 digits) would pass as a CPF. */
+function isCpf(digits) {
+  if (!/^\d{11}$/.test(digits) || /^(\d)\1+$/.test(digits)) return false;
+  const checkDigit = size => {
+    const sum = [...digits.slice(0, size)].reduce((total, digit, i) => total + digit * (size + 1 - i), 0);
+    return ((sum * 10) % 11) % 10;
+  };
+  return checkDigit(9) === Number(digits[9]) && checkDigit(10) === Number(digits[10]);
+}
+
 /** True for the formats of key the Banco Central accepts (the format, not whether the key exists). */
 export function isPixKey(key) {
   const value = normalizePixKey(key);
@@ -38,7 +48,7 @@ export function isPixKey(key) {
     /^[^\s@]{1,64}@[^\s@]+\.[^\s@]+$/.test(value) ||
     /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/.test(value) ||
     /^\+55\d{10,11}$/.test(value) ||
-    /^\d{11}$/.test(value) ||
+    isCpf(value) ||
     /^[0-9A-Z]{12}\d{2}$/.test(value)
   );
 }

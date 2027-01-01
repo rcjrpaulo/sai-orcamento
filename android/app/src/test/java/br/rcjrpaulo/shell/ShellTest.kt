@@ -86,6 +86,20 @@ class ShellTest {
         assertEquals(listOf(listOf(a), listOf(a, b), null), chosen)
     }
 
+    @Test
+    fun `a photo taken with the camera goes to the page and a cancelled one leaves no trace`() {
+        val answers = mutableListOf<List<Uri>?>()
+        for (result in listOf(Activity.RESULT_OK, Activity.RESULT_CANCELED)) {
+            activity.web.webChromeClient!!.onShowFileChooser(activity.web, { answers += it?.toList() }, Params)
+            val chooser = shadowOf(activity).nextStartedActivityForResult.intent
+            assertTrue(chooser.hasExtra(Intent.EXTRA_INITIAL_INTENTS))
+            shadowOf(activity).receiveResult(chooser, result, null)
+        }
+        assertEquals("media", answers[0]!!.single().authority)
+        assertNull(answers[1])
+        assertEquals(1, shadowOf(activity.contentResolver).deleteStatements.size)
+    }
+
     private object Params : android.webkit.WebChromeClient.FileChooserParams() {
         override fun getMode() = MODE_OPEN_MULTIPLE
         override fun getAcceptTypes() = arrayOf("image/*")

@@ -21,12 +21,24 @@ export async function restore(context, text) {
     Object.assign(current, state);
   });
   if (!saved) return 'O aparelho não deixou salvar. Libere espaço e tente de novo.';
-  await product.files?.importAll(files);
+  try {
+    await product.files?.importAll(files);
+  } catch {
+    return 'Os registros voltaram, mas os arquivos do backup, como fotos, não puderam ser guardados.';
+  }
   return '';
 }
 
+/** Builds the backup and hands it to `deliver`; a failure becomes a message instead of silence. */
+async function sendBackup(context, deliver) {
+  try {
+    await deliver(`${context.config.slug}-backup-${localIso()}.json`, await collect(context), 'application/json');
+  } catch (error) {
+    toast(error.userMessage ?? 'Não foi possível montar o backup. Tente de novo.');
+  }
+}
+
 function backupSection(context) {
-  const name = () => `${context.config.slug}-backup-${localIso()}.json`;
   const input = h('input', {
     type: 'file',
     accept: 'application/json,.json',
@@ -61,10 +73,8 @@ function backupSection(context) {
     h(
       'div',
       { class: 'actions' },
-      button('Baixar backup', async () => saveFile(name(), await collect(context), 'application/json'), {
-        kind: 'primary',
-      }),
-      button('Enviar backup', async () => shareFile(name(), await collect(context), 'application/json')),
+      button('Baixar backup', () => sendBackup(context, saveFile), { kind: 'primary' }),
+      button('Enviar backup', () => sendBackup(context, shareFile)),
       h('label', { class: 'button secondary', for: 'restore-file' }, 'Restaurar backup'),
       input
     )

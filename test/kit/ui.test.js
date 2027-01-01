@@ -426,3 +426,16 @@ test('the service worker is registered only where it exists', async () => {
   await import('../../src/ui/kit/offline.js?b');
   assert.deepEqual(calls, [['/modelo/sw.js', { scope: '/modelo/' }]]);
 });
+
+test('when the files of the product fail, the person is told', async () => {
+  const fail = async () => {
+    throw new Error('disk');
+  };
+  const app = await start(CONFIG, { files: { exportAll: fail, importAll: fail, clear: async () => {} } });
+  app.go('ajustes');
+  await until(() => main().includes('Backup'));
+  click('Baixar backup');
+  await until(() => toasts().includes('Não foi possível montar o backup'));
+  const backup = JSON.stringify({ app: 'modelo', version: 1, data: { items: ['a'] } });
+  assert.match(await restore(app, backup), /arquivos do backup, como fotos, não puderam/);
+});

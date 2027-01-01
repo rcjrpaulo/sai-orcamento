@@ -2,6 +2,14 @@
 import { webcrypto } from 'node:crypto';
 import { JSDOM } from 'jsdom';
 
+// The one-minute timer that releases a download must not keep the test process alive.
+const originalSetTimeout = globalThis.setTimeout;
+globalThis.setTimeout = (callback, ms, ...args) => {
+  const timer = originalSetTimeout(callback, ms, ...args);
+  if (ms >= 5000) timer.unref?.();
+  return timer;
+};
+
 const GLOBALS = ['window', 'document', 'location', 'navigator', 'Node', 'FileReader', 'File', 'Blob', 'Event'];
 
 /** Opens an empty app page and installs the browser globals. Returns { window, close }. */

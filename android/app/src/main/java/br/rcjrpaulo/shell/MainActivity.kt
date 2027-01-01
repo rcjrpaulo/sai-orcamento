@@ -2,10 +2,12 @@ package br.rcjrpaulo.shell
 
 import android.annotation.SuppressLint
 import android.app.Activity
+import android.content.ContentValues
 import android.content.Intent
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
+import android.provider.MediaStore
 import android.view.View
 import android.view.ViewGroup
 import android.view.WindowInsets
@@ -22,6 +24,7 @@ class MainActivity : Activity() {
     lateinit var web: WebView
         private set
     private var fileRequest: ValueCallback<Array<Uri>>? = null
+    private var newPhoto: Uri? = null
 
     @SuppressLint("SetJavaScriptEnabled") // only our own page runs here: no other address is ever loaded
     override fun onCreate(state: Bundle?) {
@@ -84,9 +87,28 @@ class MainActivity : Activity() {
     }
 
     private fun pickedFiles(resultCode: Int, data: Intent?): Array<Uri>? {
-        if (resultCode != RESULT_OK || data == null) return null
-        val several = data.clipData ?: return data.data?.let { arrayOf(it) }
-        return Array(several.itemCount) { several.getItemAt(it).uri }
+        val chosen = when {
+            resultCode != RESULT_OK -> null
+            data?.clipData != null -> data.clipData!!.let { clip -> Array(clip.itemCount) { clip.getItemAt(it).uri } }
+            else -> data?.data?.let { arrayOf(it) }
+        }
+        val photo = newPhoto
+        newPhoto = null
+        // The camera answers without data: the photo is in the address we gave it.
+        if (chosen == null && photo != null && resultCode == RESULT_OK) return arrayOf(photo)
+        photo?.let(::discard)
+        return chosen
+    }
+
+    private fun discard(photo: Uri) {
+        contentResolver.delete(photo, null, null)
+    }
+
+    /** The camera as an option next to the gallery. It writes in the gallery, so no permission is needed. */
+    private fun cameraIntent(): Intent? {
+        val values = ContentValues().apply { put(MediaStore.Images.Media.MIME_TYPE, "image/jpeg") }
+        newPhoto = contentResolver.insert(MediaStore.Images.Media.EXTERNAL_CONTENT_URI, values) ?: return null
+        return Intent(MediaStore.ACTION_IMAGE_CAPTURE).putExtra(MediaStore.EXTRA_OUTPUT, newPhoto)
     }
 
     private inner class PageClient(private val files: AppFiles) : WebViewClient() {
@@ -114,7 +136,11 @@ class MainActivity : Activity() {
                 type = types.singleOrNull()?.takeUnless { it == "application/json" } ?: "*/*"
                 putExtra(Intent.EXTRA_ALLOW_MULTIPLE, params.mode == FileChooserParams.MODE_OPEN_MULTIPLE)
             }
-            startActivityForResult(Intent.createChooser(pick, null), PICK_FILE)
+            val chooser = Intent.createChooser(pick, null)
+            if (pick.type.orEmpty().startsWith("image/")) {
+                cameraIntent()?.let { chooser.putExtra(Intent.EXTRA_INITIAL_INTENTS, arrayOf(it)) }
+            }
+            startActivityForResult(chooser, PICK_FILE)
             return true
         }
     }
