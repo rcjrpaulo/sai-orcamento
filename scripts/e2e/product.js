@@ -1,7 +1,7 @@
 // What a service provider does: business data, quote, PDF, approval, deposit receipt and the month.
 import { writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { check, click, content, fill, fits, openApp, openTab } from './support.js';
+import { BASE, ORIGIN, check, click, content, fill, fits, openApp, openTab } from './support.js';
 
 const ATTACK = '<img src=x onerror=alert(1)>';
 const has = async (tab, name, text) => check(name, (await content(tab)).includes(text), await content(tab));
@@ -147,7 +147,8 @@ async function rest(tab, shot) {
 async function pictures(browser, shot) {
   const log = { external: [], errors: [] };
   const context = await browser.createBrowserContext();
-  const tab = await openTab(context, log, { width: 412, height: 800 });
+  const tab = await openTab(context, log);
+  await tab.setViewport({ width: 400, height: 800, deviceScaleFactor: 2.7 }); // 1080 x 2160, as the store asks
   await openApp(tab);
   await click(tab, 'Ver com um exemplo');
   await has(tab, 'the example appears', 'Cliente Exemplo');
@@ -164,6 +165,23 @@ async function pictures(browser, shot) {
       await openApp(tab, route);
       await shot(tab, `${scheme}-${name}`);
     }
+    await tab.goto(`${ORIGIN}${BASE}/`, { waitUntil: 'load' });
+    await shot(tab, `${scheme}-site`, { fullPage: true });
+  }
+  await tab.emulateMediaFeatures([{ name: 'prefers-color-scheme', value: 'light' }]);
+  await openApp(tab, 'orcamento/exemplo-orcamento');
+  await tab.evaluate(() =>
+    [...document.querySelectorAll('h2')].find(e => /Mandar/.test(e.textContent)).scrollIntoView()
+  );
+  await shot(tab, 'light-send');
+  await tab.setViewport({ width: 1280, height: 800 });
+  for (const [name, path] of [
+    ['desktop-site', '/'],
+    ['desktop-guide', '/guias/recibo-ou-nota-fiscal/'],
+    ['desktop-app', '/app/#/orcamento/exemplo-orcamento'],
+  ]) {
+    await tab.goto(ORIGIN + BASE + path, { waitUntil: 'load' });
+    await shot(tab, name);
   }
   check('no error with the example', log.errors.length + log.external.length === 0, log.errors.join(' | '));
   await context.close();
