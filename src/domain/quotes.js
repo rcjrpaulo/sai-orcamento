@@ -1,6 +1,6 @@
 // Rules of a quote: totals, validity, status and what may be charged by Pix.
 import { addDays, diffDays } from '../core/dates.js';
-import { round } from '../core/money.js';
+import { plain, round } from '../core/money.js';
 import { isPixKey, normalizePixKey, pixCode } from '../core/pix.js';
 
 export const STATUS = {
@@ -26,6 +26,18 @@ export const UNITS = [
   'lata',
   'caixa',
 ];
+const PLURAL = {
+  hora: 'horas',
+  diária: 'diárias',
+  visita: 'visitas',
+  ponto: 'pontos',
+  litro: 'litros',
+  saco: 'sacos',
+  lata: 'latas',
+  caixa: 'caixas',
+};
+/** "1,5 hora", "2 horas", "3 m²": in Portuguese the plural starts at two. */
+export const quantityText = ({ quantity, unit }) => `${plain(quantity)} ${(quantity >= 2 && PLURAL[unit]) || unit}`;
 /** Consumer Defense Code, art. 40, § 1: 10 days unless something else is agreed. */
 export const DEFAULT_VALIDITY_DAYS = 10;
 const WARN_DAYS = 2;

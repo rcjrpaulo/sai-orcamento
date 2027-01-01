@@ -1,13 +1,12 @@
 // Text versions, ready for WhatsApp (asterisks are its bold).
 import { brDate } from '../core/dates.js';
-import { brl, plain } from '../core/money.js';
-import { lineTotal, quoteLabel, quoteTotals, validUntil } from './quotes.js';
+import { brl } from '../core/money.js';
+import { lineTotal, quantityText, quoteLabel, quoteTotals, validUntil } from './quotes.js';
 import { amountInWords } from './words.js';
 
 export const NOT_A_TAX_INVOICE = 'não é nota fiscal';
 
-const itemLine = item =>
-  `- ${item.description}: ${plain(item.quantity)} ${item.unit} x ${brl(item.price)} = ${brl(lineTotal(item))}`;
+const itemLine = item => `- ${item.description}: ${quantityText(item)} x ${brl(item.price)} = ${brl(lineTotal(item))}`;
 const block = (title, lines) => (lines.length ? [`*${title}*`, ...lines].join('\n') : '');
 const join = (blocks, glue = '\n\n') => blocks.filter(Boolean).join(glue);
 

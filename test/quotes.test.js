@@ -115,3 +115,10 @@ test('the Pix charges the deposit, the total or the balance, whatever comes next
   assert.equal(pixCharge({ quote: quote(), business: business() }), null);
   assert.equal(pixCharge({ quote: quote(), business: business({ pixKey: '81900000000' }) }), null);
 });
+
+test('units go to the plural from two up, and abbreviations do not change', () => {
+  const text = (quantity, unit) => rules.quantityText({ quantity, unit });
+  assert.equal(text(1.5, 'hora'), '1,5 hora');
+  assert.equal(text(2, 'hora'), '2 horas');
+  assert.equal(text(42.5, 'm²'), '42,5 m²');
+});

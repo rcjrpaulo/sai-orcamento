@@ -1,12 +1,12 @@
 // PDF of the quote and of the receipt.
 import { brDate, longDate } from '../core/dates.js';
-import { brl, plain } from '../core/money.js';
+import { brl } from '../core/money.js';
 import { wrapText } from '../core/pdf.js';
 import { qrModules } from '../core/qr.js';
 import { createReport } from '../core/report.js';
 import { fileName } from '../core/text.js';
 import { NOT_A_TAX_INVOICE, receiptBalance, receiptStatement, schedule } from './messages.js';
-import { lineTotal, quoteLabel, quoteTotals, validUntil } from './quotes.js';
+import { lineTotal, quantityText, quoteLabel, quoteTotals, validUntil } from './quotes.js';
 import { COLORS } from './state.js';
 import { amountInWords } from './words.js';
 
@@ -88,12 +88,7 @@ const itemColumns = title => [
 function itemsTable(doc, title, items) {
   if (!items.length) return;
   doc.ensure(20); // a header never stays alone at the end of the page
-  const rows = items.map(item => [
-    item.description,
-    `${plain(item.quantity)} ${item.unit}`,
-    brl(item.price),
-    brl(lineTotal(item)),
-  ]);
+  const rows = items.map(item => [item.description, quantityText(item), brl(item.price), brl(lineTotal(item))]);
   doc.table({ columns: itemColumns(title), rows });
 }
 

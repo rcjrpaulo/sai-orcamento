@@ -33,7 +33,7 @@ test('the quote PDF shows what was written and the worked out totals', () => {
   const found = texts(bytes);
   for (const text of [
     ...['Elétrica Teste', 'ORÇAMENTO', 'Nº 0012', 'Ana', '05/01/2027', '15/01/2027', 'Troca de tomadas'],
-    ...['Serviços', 'Materiais', '2 ponto', 'R$ 24,90', 'R$ 99,60', 'R$ 250,00', '-R$ 49,60', 'R$ 300,00'],
+    ...['Serviços', 'Materiais', '2 pontos', 'R$ 24,90', 'R$ 99,60', 'R$ 250,00', '-R$ 49,60', 'R$ 300,00'],
     ...['Sinal R$ 100,00  |  Restante R$ 200,00', 'Início em 08/01/2027, término em 09/01/2027; 2 dias'],
     ...['Com garantia (90 dias)', 'Sem entulho.', 'Pix do sinal: R$ 100,00', 'De acordo com o orçamento nº 0012'],
     'Este orçamento não é nota fiscal nem recibo de pagamento.',
@@ -103,7 +103,7 @@ Troca de tomadas
 Cliente: Ana
 
 *Serviços*
-- Tomada nova: 2 ponto x R$ 100,00 = R$ 200,00
+- Tomada nova: 2 pontos x R$ 100,00 = R$ 200,00
 - Visita: 1 visita x R$ 50,00 = R$ 50,00
 
 *Materiais*
