@@ -1,6 +1,8 @@
 # Sai Orçamento: guide for agents
 
-__ONE_PARAGRAPH: what it is, for whom, and the worst possible defect here.__
+Quotes and receipts in PDF for people who sell services on their own in Brazil (electricians, painters, cleaners), made on
+the phone and sent on WhatsApp. The worst possible defect is a wrong amount in a document the client receives: total,
+deposit, balance, amount in words or the value inside the Pix QR Code. The second worst is losing what was recorded.
 
 Static site + offline web app (plain JavaScript, no framework) and a small Android shell that packages the same app.
 There is no server, database or login.
@@ -30,7 +32,11 @@ There is no server, database or login.
 6. **Honest sales**: no fake urgency, testimonial or counter. Sales only turn on with the legal data of the seller.
 7. **No production dependency.** A new tool goes into `devDependencies`, with an exact version.
 8. **The private license key and the signing key never enter the repository.**
-__PRODUCT_RESTRICTIONS__
+9. **Every sum goes through `sumAmounts()` and every line through `lineTotal()`** (`src/domain/quotes.js`): the document must
+   add up to the cent, and the screen, the PDF and the text must show the same numbers.
+10. **Document numbers are never reused**, even after erasing (`lastQuote`, `lastReceipt`).
+11. **Every document says it is not a tax invoice** ("não é nota fiscal"). Never write anything that suggests otherwise.
+12. **A statement about the law needs the official source** on the page and in `docs/agents/domain.md`.
 
 ## Language
 

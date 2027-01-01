@@ -23,7 +23,24 @@ The arrow points to what is imported. ESLint blocks the opposite (`no-restricted
   `context.store.update(state => …)` and then `context.render()` or `context.go('route')`.
 - **`src/site/`** turns `content/` into pages. `scripts/` touches disk, network and Chrome.
 
-__PRODUCT_LAYERS__
+## This product
+
+| Module | What it does |
+| --- | --- |
+| `src/domain/state.js` | Limits, `parseState()`, colors, and what is remembered of clients and catalog |
+| `src/domain/quotes.js` | Totals, validity, status, art. 40 reminder, Pix charge, errors of the form |
+| `src/domain/receipts.js` | Balance of a quote, kind of receipt, errors |
+| `src/domain/words.js` | Amount in words |
+| `src/domain/messages.js` | Texts for WhatsApp and the sentences the receipt PDF reuses |
+| `src/domain/documents.js` | PDF of the quote and of the receipt, over `createReport()` |
+| `src/domain/summary.js`, `example.js` | Month in numbers; fictitious data that enters and leaves |
+| `src/ui/product.js` | Navigation and screens, used by `main.js` and by the tests |
+| `src/ui/screens/quote-form.js`, `quote-items.js` | Form of the quote. Each change is stored in `state.draft` |
+| `src/css/product.css` | Pieces of this product, imported by `theme.css` |
+
+State: `{ business, clients, catalog, quotes, receipts, lastQuote, lastReceipt, draft }`. A quote keeps a copy of the client
+and of the items, so changing a record does not rewrite a document already sent. A receipt points to its quote by `quoteId`;
+when the quote is erased, `parseState()` clears the link and the receipt stays.
 
 ## Where to put new code
 
