@@ -1,0 +1,24 @@
+# Only what differs from the detekt defaults (buildUponDefaultConfig = true).
+complexity:
+  LongMethod:
+    allowedLines: 80
+style:
+  MagicNumber:
+    excludes: ['**/test/**', '**/*.kts']
+  MaxLineLength:
+    excludes: ['**/test/**']
+  StringShouldBeRawString:
+    excludes: ['**/test/**']
+  ReturnCount:
+    excludeGuardClauses: true
+ktlint:
+  code_style: intellij_idea
+  ArgumentListWrapping:
+    active: false
+  BinaryExpressionWrapping:
+    active: false
+  PropertyWrapping:
+    active: false
+  # Duplicates detekt's MaxLineLength.
+  MaximumLineLength:
+    active: false

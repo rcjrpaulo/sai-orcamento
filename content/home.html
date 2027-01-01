@@ -1,0 +1,13 @@
+---
+title: Modelo: título da página inicial
+description: Descrição da página inicial do modelo, com o benefício principal e sem exagero.
+tagline: Uma frase curta que aparece na imagem de compartilhamento
+---
+<section class="hero">
+<h1>Título do modelo</h1>
+<p class="lead">Explicação em uma frase.</p>
+<p class="actions"><a class="button primary" href="{{link:/app/}}">Usar agora, sem cadastro</a></p>
+</section>
+<ul class="features"><li><h2>Benefício</h2><p>Explicação.</p></li></ul>
+{{#sales}}<h2>Quanto custa</h2><p>A versão completa custa R$ {{price}}, pagamento único.</p>{{/sales}}
+{{^sales}}<h2>Quanto custa</h2><p>Nada. Todos os recursos estão liberados.</p>{{/sales}}

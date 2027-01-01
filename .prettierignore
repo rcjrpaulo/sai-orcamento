@@ -1,0 +1,12 @@
+# Content and data: whoever writes them decides the line breaks
+content/
+test/fixtures/
+*.md
+*.html
+android/
+
+# Generated
+dist*/
+deploy/
+coverage/
+package-lock.json

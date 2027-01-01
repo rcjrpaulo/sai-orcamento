@@ -1,0 +1,51 @@
+{
+  "name": "sai-orcamento",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Template of the offline tools",
+  "type": "module",
+  "engines": {
+    "node": ">=22.22.1"
+  },
+  "scripts": {
+    "build": "node scripts/build.js",
+    "build:android": "node scripts/build.js --android",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "node --test --test-concurrency=2 \"test/**/*.test.js\"",
+    "coverage": "c8 --check-coverage --lines 99 --statements 99 --functions 99 --branches 99 npm test",
+    "check": "node scripts/check.js",
+    "serve": "node scripts/serve.js",
+    "e2e": "node scripts/e2e.js",
+    "images": "node scripts/images.js",
+    "license": "node scripts/license.js",
+    "prepare": "husky"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "c8": "12.0.0",
+    "eslint": "10.17.0",
+    "eslint-config-prettier": "10.3.0",
+    "globals": "17.15.1",
+    "husky": "9.1.7",
+    "jsdom": "31.3.0",
+    "jsqr": "1.4.0",
+    "lint-staged": "17.7.1",
+    "prettier": "3.10.3",
+    "puppeteer-core": "26.3.0"
+  },
+  "overrides": {
+    "minimatch@>=7": "^11.0.31",
+    "glob@>=9": "^15.0.20",
+    "test-exclude@>=7": "^8.0.0"
+  },
+  "lint-staged": {
+    "*.{js,mjs}": [
+      "eslint --fix",
+      "prettier --write"
+    ],
+    "*.{css,json,yml}": "prettier --write"
+  }
+}

@@ -1,0 +1,33 @@
+/* Identity of the product: only colors, fonts and shape. Each product has its own; site.css does not change. */
+:root {
+  --bg: #f6f7f9;
+  --surface: #ffffff;
+  --surface-2: #e9eef4;
+  --ink: #18212b;
+  --ink-2: #4b5a69;
+  --line: #cfd7df;
+  --accent: #1f4e79;
+  --on-accent: #ffffff;
+  --accent-soft: #dce8f3;
+  --danger: #a3261b;
+  --warning-soft: #fdf1d3;
+  --radius: 12px;
+  --font: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-title: var(--font);
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #10161c;
+    --surface: #19222b;
+    --surface-2: #24303c;
+    --ink: #eef2f6;
+    --ink-2: #aebbc8;
+    --line: #37454f;
+    --accent: #8fc1ee;
+    --on-accent: #0b1a28;
+    --accent-soft: #1d3346;
+    --danger: #ff9b8f;
+    --warning-soft: #3a3115;
+  }
+}

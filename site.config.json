@@ -1,0 +1,31 @@
+{
+  "name": "Sai Orçamento",
+  "slug": "sai-orcamento",
+  "baseUrl": "https://rcjrpaulo.github.io/sai-orcamento",
+  "basePath": "/sai-orcamento",
+  "sourceUrl": "https://github.com/rcjrpaulo/sai-orcamento",
+  "androidId": "br.rcjrpaulo.saiorcamento",
+  "themeColor": "#1f4e79",
+  "backgroundColor": "#f6f7f9",
+  "darkBackgroundColor": "#10161c",
+  "category": "BusinessApplication",
+  "contactEmail": "",
+  "price": "19,90",
+  "checkoutUrl": "",
+  "pix": {
+    "key": "",
+    "name": "",
+    "city": ""
+  },
+  "seller": {
+    "name": "",
+    "document": "",
+    "address": ""
+  },
+  "licensePublicKey": {
+    "kty": "EC",
+    "crv": "P-256",
+    "x": "329SckBLHfo8QTsMEqZScyn60Fo6TIwBSkRs-LDEvxM",
+    "y": "rkDL_WebuLZMTzxNUkIntJFwHZyXnAfAew3YyHBshv8"
+  }
+}

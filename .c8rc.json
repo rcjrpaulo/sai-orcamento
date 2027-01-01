@@ -1,0 +1,14 @@
+{
+  "//": "Measures everything that goes to the browser (src/) and everything that generates and checks the site (scripts/), including files no test loads. Left out: the end-to-end test itself, the local server, the image generator and _chrome.js (they need Chrome), and src/ui/main.js (only the wiring, exercised by the e2e).",
+  "all": true,
+  "include": ["src/**/*.js", "scripts/**/*.js"],
+  "exclude": [
+    "scripts/e2e.js",
+    "scripts/e2e/**",
+    "scripts/serve.js",
+    "scripts/images.js",
+    "scripts/_chrome.js",
+    "src/ui/main.js"
+  ],
+  "reporter": ["text", "html"]
+}
