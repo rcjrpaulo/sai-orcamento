@@ -2,7 +2,7 @@
   "name": "sai-orcamento",
   "version": "1.0.0",
   "private": true,
-  "description": "Template of the offline tools",
+  "description": "Quotes and receipts in PDF for service providers in Brazil, offline and without sign-up",
   "type": "module",
   "engines": {
     "node": ">=22.22.1"
